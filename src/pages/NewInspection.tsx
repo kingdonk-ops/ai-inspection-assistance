@@ -123,6 +123,20 @@ export default function NewInspection() {
   };
 
   const handleFileSelection = (file: File) => {
+    setCameraError(null);
+    if (file.size > 50 * 1024 * 1024) {
+      setCameraError('File size exceeds 50MB safety threshold. Please choose a compressed file.');
+      return;
+    }
+    if (!file.type.startsWith('image/') && !file.type.startsWith('video/')) {
+      setCameraError('Invalid file format. Please upload a standard image (PNG, JPG, WEBP) or video (MP4, MOV).');
+      return;
+    }
+
+    if (mediaFile && mediaFile.url && mediaFile.url.startsWith('blob:')) {
+      URL.revokeObjectURL(mediaFile.url);
+    }
+
     const isVid = file.type.startsWith('video/');
     const url = URL.createObjectURL(file);
     const sizeInMb = (file.size / (1024 * 1024)).toFixed(1) + ' MB';

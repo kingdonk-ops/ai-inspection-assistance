@@ -147,8 +147,8 @@ function TopNav({ onOpenAlerts, onOpenSettings }: { onOpenAlerts: () => void; on
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="font-extrabold text-slate-800 text-lg tracking-tight">AI Asset Inspection</span>
-              <span className="text-[10px] uppercase font-bold tracking-widest bg-primary/10 text-primary px-2 py-0.5 rounded-full">Assistant</span>
+              <span className="font-extrabold text-slate-800 text-lg tracking-tight">AI Inspection</span>
+              <span className="text-[10px] uppercase font-bold tracking-widest bg-primary/10 text-primary px-2 py-0.5 rounded-full">Assistance</span>
             </div>
             <p className="text-[11px] text-slate-400 font-medium hidden sm:block">Inspect Smarter. Detect Earlier. Maintain Better.</p>
           </div>
